@@ -1,0 +1,410 @@
+/* ---------- RESET SUAVE ---------- */
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #0b1220;
+  /* fondo general */
+  --panel: #0f172a;
+  /* paneles */
+  --card: #111827;
+  /* tarjetas */
+  --txt: #e5e7eb;
+  /* texto principal */
+  --muted: #9ca3af;
+  /* texto secundario */
+  --accent: #60a5fa;
+  /* azul */
+  --accent-2: #a78bfa;
+  /* lila */
+  --ok: #34d399;
+  /* verde */
+  --warn: #f59e0b;
+  /* ámbar */
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  background: linear-gradient(180deg, var(--bg), #0c1426 60%);
+  color: var(--txt);
+  line-height: 1.6;
+}
+
+/* ---------- HEADER (sticky) ---------- */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: blur(8px);
+  background: rgba(15, 23, 42, 0.7);
+  border-bottom: 1px solid rgba(255, 255, 255, .06);
+}
+
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  font-weight: 800;
+  letter-spacing: .2px;
+}
+
+.brand a {
+  color: var(--txt);
+  text-decoration: none;
+}
+
+nav a {
+  color: var(--txt);
+  text-decoration: none;
+  margin-left: 16px;
+  font-weight: 600;
+  opacity: .9;
+}
+
+nav a:hover,
+nav a.active {
+  color: var(--accent);
+}
+
+/* ---------- GRID DE POSTS ---------- */
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 8px 16px 40px;
+}
+
+.section-title {
+  margin: 18px 0 8px;
+  font-size: 20px;
+  color: #cbd5e1;
+}
+
+.posts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  margin-top: 12px;
+}
+
+.post {
+  background: linear-gradient(180deg, var(--card), #0f172a);
+  border: 1px solid rgba(255, 255, 255, .06);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: transform .18s ease, box-shadow .18s ease, border .18s ease;
+}
+
+.post:hover {
+  transform: translateY(-4px);
+  border-color: rgba(96, 165, 250, .5);
+}
+
+.post img {
+  display: block;
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.post .p-body {
+  padding: 14px 14px 16px;
+}
+
+.post h3 {
+  margin: 8px 0;
+  font-size: 18px;
+}
+
+.post p {
+  color: var(--muted);
+  margin: 0;
+}
+
+.post a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.post a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- ARTICLE PAGES ---------- */
+.article {
+  max-width: 900px;
+  margin: 24px auto 40px;
+  padding: 0 16px;
+}
+
+.breadcrumb {
+  margin: 14px 0;
+}
+
+.breadcrumb a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.meta {
+  color: var(--muted);
+  font-size: .92rem;
+  margin: -4px 0 12px;
+}
+
+figure {
+  margin: 0 0 12px;
+}
+
+figure img {
+  width: 100%;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, .08);
+}
+
+figure figcaption {
+  color: var(--muted);
+  font-size: .9rem;
+  margin-top: 6px;
+}
+
+/* Pros/cons grid */
+.pros-cons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin: 14px 0 20px;
+}
+
+.pros-cons>div {
+  background: var(--panel);
+  border: 1px solid rgba(255, 255, 255, .06);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.pros-cons h3 {
+  margin: 6px 0 8px;
+}
+
+.pros-cons li {
+  margin: 6px 0;
+}
+
+/* ---------- TABLA COMPARATIVA ---------- */
+.table-wrap {
+  margin-top: 22px;
+  overflow: auto;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, .08);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+}
+
+thead th {
+  text-align: left;
+  padding: 12px;
+  background: #0b152b;
+  color: #dbeafe;
+  position: sticky;
+  top: 0;
+}
+
+tbody td {
+  padding: 12px;
+  border-top: 1px solid rgba(255, 255, 255, .06);
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: .82rem;
+  border: 1px solid rgba(255, 255, 255, .12);
+}
+
+.b-ok {
+  color: #10b981;
+  border-color: #10b98155;
+}
+
+.b-mid {
+  color: #f59e0b;
+  border-color: #f59e0b55;
+}
+
+.b-high {
+  color: #60a5fa;
+  border-color: #60a5fa55;
+}
+
+/* ---------- FAQ ---------- */
+.faq {
+  margin-top: 28px;
+  display: grid;
+  gap: 12px;
+}
+
+.faq-item {
+  background: var(--panel);
+  border: 1px solid rgba(255, 255, 255, .06);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.faq-item h4 {
+  margin: 0 0 6px;
+  font-size: 16px;
+}
+
+.faq-item p {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* ---------- CTA ---------- */
+.cta {
+  margin-top: 26px;
+  background-color: #60a5fa3b;
+  border-radius: 14px;
+  padding: 24px;
+  color: #fefce8;
+  text-align: center;
+  /* texto claro */
+
+}
+
+.cta h2 {
+  margin: 0 0 6px;
+  color: #BEF264;
+  /* amarillo brillante para el título */
+}
+
+.cta p {
+  margin: 0 0 12px;
+  font-size: 18px;
+  color: #fefce8;
+}
+
+.btn {
+  display: inline-block;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-weight: 700;
+  text-decoration: none;
+  background: #bef264;
+  /* verde lima claro */
+  color: #1a1a1a;
+  border: 1px solid #a3e635;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.btn:hover {
+  filter: brightness(1.1);
+  transform: translateY(-2px);
+}
+
+/* ---------- FOOTER ---------- */
+footer {
+  text-align: center;
+  padding: 28px 16px;
+  color: var(--muted);
+  border-top: 1px solid rgba(255, 255, 255, .06);
+  background: #0b1220;
+}
+
+/* ---------- HERO GRANDE ---------- */
+.hero-grande {
+  text-align: center;
+  padding: 120px 16px 100px;
+  background-color: transparent;
+  /* Sin fondo, usa el del body */
+  border: none;
+}
+
+.hero-grande h1 {
+  font-size: clamp(48px, 7vw, 80px);
+  /* mucho más grande */
+  line-height: 1.1;
+  font-weight: 900;
+  margin-bottom: 16px;
+}
+
+.hero-grande p {
+  color: var(--muted);
+  font-size: 1.2rem;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.azul {
+  color: var(--accent);
+}
+
+.amarillo {
+  color: #facc15;
+  /* amarillo brillante */
+}
+
+/* ---------- Paleta de azules (variantes) ---------- */
+:root {
+  --sec-hero: #0c1426;
+  /* más oscuro */
+  --sec-posts: #0e1a2f;
+  /* oscuro intermedio */
+  --sec-compare: #0f2038;
+  /* medio */
+  --sec-faq: #112647;
+  /* un punto más claro */
+  --sec-edge: rgba(255, 255, 255, .06);
+  /* línea sutil */
+}
+
+
+.section--posts {
+  background: linear-gradient(180deg, var(--sec-posts) 0%, #0d172a 100%);
+  padding: 16px 12px 20px;
+}
+
+.section--compare {
+  background: linear-gradient(180deg, var(--sec-compare) 0%, #0e1d33 100%);
+  padding: 14px;
+}
+
+.section--faq {
+  background: linear-gradient(180deg, var(--sec-faq) 0%, #0f2038 100%);
+  padding: 14px;
+}
+
+/* Opcional: darles un "marco de luz" */
+.section--posts,
+.section--compare,
+.section--faq {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .25), inset 0 1px 0 rgba(255, 255, 255, .03);
+}
+
+/* Ajustes de títulos dentro de secciones */
+.section+.section-title {
+  margin-top: 28px;
+}
